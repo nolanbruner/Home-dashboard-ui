@@ -1,0 +1,78 @@
+<h1 class="mb-4 text-2xl font-bold">Good morning</h1>
+<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+  <test-section-card
+    title="Calendar"
+    viewAllLink="/calendar"
+    viewAllLabel="Full calendar"
+  >
+    <test-async-region
+      [loading]="calendarStore.loading()"
+      [error]="calendarStore.error()"
+      [isEmpty]="
+        !calendarStore.loading() &&
+        !calendarStore.error() &&
+        calendarStore.homeSummary().length === 0
+      "
+      emptyMessage="No events scheduled for today."
+      (retry)="refreshCalendar()"
+    >
+      <test-calendar-summary [events]="calendarStore.homeSummary()" />
+    </test-async-region>
+  </test-section-card>
+
+  <test-section-card title="Tasks" viewAllLink="/tasks">
+    <test-async-region
+      [loading]="taskStore.loading()"
+      [error]="taskStore.error()"
+      [isEmpty]="
+        !taskStore.loading() && !taskStore.error() && taskStore.homeSummary().length === 0
+      "
+      emptyMessage="No open tasks."
+      (retry)="refreshTasks()"
+    >
+      <test-task-summary [tasks]="taskStore.homeSummary()" />
+    </test-async-region>
+  </test-section-card>
+
+  @defer (on viewport) {
+    <test-section-card title="Weather" viewAllLink="/weather">
+      <test-async-region
+        [loading]="weatherStore.loading()"
+        [error]="weatherStore.error()"
+        [isEmpty]="
+          !weatherStore.loading() && !weatherStore.error() && !weatherStore.snapshot()
+        "
+        emptyMessage="Weather is unavailable."
+        (retry)="refreshWeather()"
+      >
+        <test-weather-summary [snapshot]="weatherStore.snapshot()" />
+      </test-async-region>
+    </test-section-card>
+  } @placeholder {
+    <div class="text-muted-color border-surface-200 rounded-border border p-4 text-sm">
+      Weather loads when visible…
+    </div>
+  }
+
+  @defer (on viewport) {
+    <test-section-card title="Automations" viewAllLink="/automations">
+      <test-async-region
+        [loading]="automationStore.loading()"
+        [error]="automationStore.error()"
+        [isEmpty]="
+          !automationStore.loading() &&
+          !automationStore.error() &&
+          automationStore.runs().length === 0
+        "
+        emptyMessage="No automation runs yet."
+        (retry)="refreshAutomation()"
+      >
+        <test-automation-summary [runs]="automationStore.runs().slice(0, 3)" />
+      </test-async-region>
+    </test-section-card>
+  } @placeholder {
+    <div class="text-muted-color border-surface-200 rounded-border border p-4 text-sm">
+      Automations load when visible…
+    </div>
+  }
+</div>

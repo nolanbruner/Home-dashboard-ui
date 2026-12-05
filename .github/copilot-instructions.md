@@ -149,8 +149,7 @@ Lazy-load every dashboard section from the main shell:
 export const routes: Routes = [
   {
     path: '',
-    loadComponent: () =>
-      import('./layout/main/main-layout').then((m) => m.MainLayout),
+    loadComponent: () => import('./layout/main/main-layout').then((m) => m.MainLayout),
     children: [
       {
         path: '',
@@ -199,9 +198,7 @@ export class StockTile {
   class="flex flex-col gap-2 rounded-border border border-stroke-subtle bg-surface-card p-4"
 >
   <h3 class="text-sm font-medium text-content-muted">{{ symbol() }}</h3>
-  <p class="text-2xl font-semibold tabular-nums text-content">
-    {{ price() | currency }}
-  </p>
+  <p class="text-2xl font-semibold tabular-nums text-content">{{ price() | currency }}</p>
   <p class="text-sm tabular-nums" [class]="changeClass()">
     {{ changePercent() | number : '1.2-2' }}%
   </p>
@@ -233,14 +230,14 @@ export class WeatherPage {
     <p-button type="button" label="Refresh" (onClick)="refresh()" />
   </header>
   @if (store.loading()) {
-    <p-progressspinner ariaLabel="Loading weather" />
+  <p-progressspinner ariaLabel="Loading weather" />
   } @else if (store.error(); as error) {
-    <p-message severity="error">{{ error }}</p-message>
-    <p-button type="button" label="Retry" (onClick)="refresh()" />
+  <p-message severity="error">{{ error }}</p-message>
+  <p-button type="button" label="Retry" (onClick)="refresh()" />
   } @else if (store.current(); as forecast) {
-    <test-weather-summary [forecast]="forecast" />
+  <test-weather-summary [forecast]="forecast" />
   } @else {
-    <p class="text-content-muted">No weather data yet.</p>
+  <p class="text-content-muted">No weather data yet.</p>
   }
 </main>
 ```
@@ -297,13 +294,13 @@ Use Signal Forms for reminders, task filters, and settings panels. Emit submitte
 
 ## Runtime Validation (Zod)
 
-| Data | Validation |
-| --- | --- |
-| `appSettings.json` | Required at startup |
-| `localStorage` / session preferences | Required; invalid → default |
-| Route params | Required; invalid → empty or not-found |
-| Third-party news/market payloads | Recommended |
-| Backend at `localhost:5187` | Optional; use for critical widgets |
+| Data                                 | Validation                             |
+| ------------------------------------ | -------------------------------------- |
+| `appSettings.json`                   | Required at startup                    |
+| `localStorage` / session preferences | Required; invalid → default            |
+| Route params                         | Required; invalid → empty or not-found |
+| Third-party news/market payloads     | Recommended                            |
+| Backend at `localhost:5187`          | Optional; use for critical widgets     |
 
 Use `shared/lib/parse.ts` helpers (`parseOrUndefined`, `parseJsonOrUndefined`). Never `as
 Task` on HTTP responses without parsing when validation is required.
@@ -315,9 +312,9 @@ Follow the three-tier token model in the constitution. `src/styles.css`:
 ```css
 @layer theme, base, primeng, components, utilities;
 
-@import "tailwindcss";
-@import "tailwindcss-primeui";
-@import "primeicons/primeicons.css";
+@import 'tailwindcss';
+@import 'tailwindcss-primeui';
+@import 'primeicons/primeicons.css';
 
 @custom-variant dark (&:where(.app-dark, .app-dark *));
 
@@ -342,10 +339,10 @@ Dashboard layout tips:
 
 - `await fixture.whenStable()` after signal/input changes; no `fakeAsync`.
 - Factories: `task.factory.ts`, `app-settings.factory.ts` with `createMockAppSettings({
-  apiBaseUrl: 'http://localhost:5187' })`.
+apiBaseUrl: 'http://localhost:5187' })`.
 - HTTP: `HttpTestingController` + `http.verify()` per test.
 - Stores: mock API with `useValue`; use `@ngrx/signals/testing` `patchState(unprotected(store),
-  …)` when needed.
+…)` when needed.
 
 Example branch coverage for a widget empty state:
 

@@ -20,7 +20,7 @@ reminders, weather, and automation status for one maintainer's day."
 - Q: Tasks and reminders in v1—read-only vs create/edit/complete? → A: **Read-only** viewing of
   mock tasks and reminders.
 
-## User Scenarios & Testing *(mandatory)*
+## User Scenarios & Testing _(mandatory)_
 
 ### User Story 1 - Morning at-a-glance (Priority: P1)
 
@@ -102,7 +102,7 @@ watchlists, and surface errors without breaking navigation.
 - Owner uses the dashboard on a small viewport: primary navigation and home summary remain usable
   without horizontal scrolling for core actions.
 
-## Requirements *(mandatory)*
+## Requirements _(mandatory)_
 
 ### Functional Requirements
 
@@ -136,7 +136,7 @@ watchlists, and surface errors without breaking navigation.
 - **Automation run**: Job or flow name, last run time, outcome (success, failure, unknown),
   optional detail link or message.
 
-## Success Criteria *(mandatory)*
+## Success Criteria _(mandatory)_
 
 ### Measurable Outcomes
 

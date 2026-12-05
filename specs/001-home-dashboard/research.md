@@ -29,19 +29,19 @@
 
 - **Decision**:
 
-  | Layer | Slice | Responsibility |
-  | --- | --- | --- |
-  | `domains/calendar` | Calendar event model, Zod schema, factory, mock API, root store |
-  | `domains/task` | Task model, mock API, root store (tasks feature + home summary) |
-  | `domains/reminder` | Reminder model, mock API, root store |
-  | `domains/weather` | Weather snapshot, mock API, root store |
-  | `domains/news` | News item, mock API, root store |
-  | `domains/market` | Stock quote, mock API, root store |
-  | `domains/automation` | Automation run, mock API, root store |
-  | `features/home` | Home page composing domain store signals (smart page) |
-  | `features/{calendar,tasks,reminders,weather,news,stocks,automations}` | Section routes, full views, refresh |
-  | `shared/ui` | `section-card`, `empty-state`, `async-region` (loading/error shell) |
-  | `layout/main` | Shell, nav, lazy children |
+  | Layer                                                                 | Slice                                                               | Responsibility |
+  | --------------------------------------------------------------------- | ------------------------------------------------------------------- | -------------- |
+  | `domains/calendar`                                                    | Calendar event model, Zod schema, factory, mock API, root store     |
+  | `domains/task`                                                        | Task model, mock API, root store (tasks feature + home summary)     |
+  | `domains/reminder`                                                    | Reminder model, mock API, root store                                |
+  | `domains/weather`                                                     | Weather snapshot, mock API, root store                              |
+  | `domains/news`                                                        | News item, mock API, root store                                     |
+  | `domains/market`                                                      | Stock quote, mock API, root store                                   |
+  | `domains/automation`                                                  | Automation run, mock API, root store                                |
+  | `features/home`                                                       | Home page composing domain store signals (smart page)               |
+  | `features/{calendar,tasks,reminders,weather,news,stocks,automations}` | Section routes, full views, refresh                                 |
+  | `shared/ui`                                                           | `section-card`, `empty-state`, `async-region` (loading/error shell) |
+  | `layout/main`                                                         | Shell, nav, lazy children                                           |
 
   Features do not import sibling features; home imports only `@domains/*`, `@shared/*`, `@core/*`.
 
@@ -73,3 +73,13 @@
   load failure, and refresh.
 - **Rationale**: Constitution Principle X; branch coverage on loading/error paths.
 - **Alternatives considered**: E2E-only validation — insufficient for constitution unit-test gate.
+
+## R7 — Component unit tests (Principle X)
+
+- **Decision**: Every smart page and presentational widget with template branches (`@if`, `@for`,
+  `@empty`, error/empty/loading paths) gets a colocated `.spec.ts` using factories,
+  `setInput`, and DOM assertions; not store specs alone.
+- **Rationale**: Constitution Principle X (NON-NEGOTIABLE); `/speckit-analyze` flagged gap vs
+  store-only tasks — implement via expanded `tasks.md` before `/speckit-implement`.
+- **Alternatives considered**: Test only SignalStores — rejected (templates encode FR-003/FR-004
+  behavior).

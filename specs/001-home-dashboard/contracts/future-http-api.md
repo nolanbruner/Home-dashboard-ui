@@ -7,15 +7,15 @@ RFC 9457 Problem Details on error; client maps to safe `ApiError` per constituti
 
 Planned resource shapes (names provisional until backend spec exists):
 
-| Method | Path | Response |
-| --- | --- | --- |
-| GET | `/calendar/today` | `CalendarEvent[]` |
-| GET | `/tasks` | `Task[]` |
-| GET | `/reminders` | `Reminder[]` |
-| GET | `/weather/current` | `WeatherSnapshot` |
-| GET | `/news/headlines` | `NewsItem[]` |
-| GET | `/market/quotes` | `StockQuote[]` |
-| GET | `/automations/status` | `AutomationRun[]` |
+| Method | Path                  | Response          |
+| ------ | --------------------- | ----------------- |
+| GET    | `/calendar/today`     | `CalendarEvent[]` |
+| GET    | `/tasks`              | `Task[]`          |
+| GET    | `/reminders`          | `Reminder[]`      |
+| GET    | `/weather/current`    | `WeatherSnapshot` |
+| GET    | `/news/headlines`     | `NewsItem[]`      |
+| GET    | `/market/quotes`      | `StockQuote[]`    |
+| GET    | `/automations/status` | `AutomationRun[]` |
 
 Mock APIs in domains SHOULD mirror these method names (`getTodayEvents()`, etc.) so HTTP
 implementations can replace mock classes without store changes.

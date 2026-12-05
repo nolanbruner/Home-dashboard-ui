@@ -13,12 +13,12 @@ error --retry--> loading
 
 ## Rendering
 
-| State | Required UI |
-| --- | --- |
-| `loading` | Visible progress (`p-progressspinner` with `ariaLabel`) or skeleton |
+| State     | Required UI                                                                       |
+| --------- | --------------------------------------------------------------------------------- |
+| `loading` | Visible progress (`p-progressspinner` with `ariaLabel`) or skeleton               |
 | `success` | Domain content; time-sensitive sections show `lastUpdatedAt` formatted for locale |
-| `empty` | Plain-language message; not a blank region |
-| `error` | Safe message (from store); primary action **Retry** calling store `load()` |
+| `empty`   | Plain-language message; not a blank region                                        |
+| `error`   | Safe message (from store); primary action **Retry** calling store `load()`        |
 
 ## Independence
 

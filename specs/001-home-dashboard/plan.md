@@ -37,23 +37,27 @@ default Angular production limits; ESLint layer boundaries enforced
 
 ## Constitution Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+_GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 
-| Principle | Requirement for this feature | Status |
-| --- | --- | --- |
-| I Architecture | Five layers; lazy features; no cross-feature imports; domains finalized in research R3 | PASS |
-| II Style | `test` prefix, strict TS, Prettier/ESLint | PASS |
-| III Angular 22 | Zoneless, signals, control flow, no experimental APIs | PASS |
-| IV Signals | Stores + mock Promises; no component `subscribe()` | PASS |
-| V SignalStore | Per-domain stores with loading/error | PASS |
-| VI Settings | `appSettings.json` + Zod; mock flags; no secrets | PASS |
-| VII Security | No auth/tokens; external news links only; no innerHTML bodies | PASS |
-| VIII UI | PrimeNG + Tailwind tokens; a11y on async states | PASS |
-| IX Errors | Section-level safe errors + retry | PASS |
-| X Testing | Vitest, factories, branch coverage on stores/widgets | PASS |
-| XI Dependencies | No new packages beyond stack; stable versions only | PASS |
+| Principle       | Requirement for this feature                                                           | Status |
+| --------------- | -------------------------------------------------------------------------------------- | ------ |
+| I Architecture  | Five layers; lazy features; no cross-feature imports; domains finalized in research R3 | PASS   |
+| II Style        | `test` prefix, strict TS, Prettier/ESLint                                              | PASS   |
+| III Angular 22  | Zoneless, signals, control flow, no experimental APIs                                  | PASS   |
+| IV Signals      | Stores + mock Promises; no component `subscribe()`                                     | PASS   |
+| V SignalStore   | Per-domain stores with loading/error                                                   | PASS   |
+| VI Settings     | `appSettings.json` + Zod; mock flags; no secrets                                       | PASS   |
+| VII Security    | No auth/tokens; external news links only; no innerHTML bodies                          | PASS   |
+| VIII UI         | PrimeNG + Tailwind tokens; a11y on async states                                        | PASS   |
+| IX Errors       | Section-level safe errors + retry                                                      | PASS   |
+| X Testing       | Vitest, factories, branch coverage on stores **and** branched UI components            | PASS*  |
+| XI Dependencies | No new packages beyond stack; stable versions only                                     | PASS   |
 
 **Post-design re-check**: PASS — mock-only scope aligns with FR-007; no constitution deviations.
+\*Principle X: domain store specs are planned in tasks.md; **component** `.spec.ts` files for
+home/section templates must be tracked in tasks before implement (`research.md` R7).
+**Domain slices** for constitution Principle I: `research.md` R3 (reconciles governance TODO).
+
 Complexity Tracking not required.
 
 ## Project Structure
@@ -71,8 +75,9 @@ specs/001-home-dashboard/
 │   ├── ui-view-contract.md
 │   └── future-http-api.md
 ├── spec.md
-├── checklists/
-└── tasks.md             # /speckit-tasks (next)
+├── tasks.md
+├── review-packet.md
+└── checklists/
 ```
 
 ### Source Code (repository root)
@@ -136,13 +141,15 @@ routes to share stores (`providedIn: 'root'`).
 1. **Scaffold** — Angular 22 CLI, Tailwind, PrimeNG, ESLint aliases, settings + theme, empty
    shell route.
 2. **Shared UI** — `async-region`, empty state, section card.
-3. **Domains** — For each domain: schema, model, factory, mock API, store (+ specs).
-4. **Layout & nav** — `MainLayout`, lazy route table, feature flags hide routes.
-5. **Home** — Smart page pulling domain stores; bounded summaries; `@defer` for lower-priority
-   tiles if needed for budget.
-6. **Features** — Seven section pages (read-only lists/detail); refresh wired to stores.
-7. **Polish** — Global error handler stub, quickstart verification, constitution checklist in
-   tasks.
+3. **Domains** — Per domain: Zod schema (all fields in `data-model.md`), factory, mock API,
+   store (+ store `.spec.ts`).
+4. **Layout & nav** — `MainLayout`, lazy routes, feature flags; single-owner UX only (FR-006).
+5. **Home** — Domain stores; 3/5 summary caps (`research.md` R5); `async-region` + retry on
+   home errors (FR-004; `contracts/ui-view-contract.md`).
+6. **Features** — Section pages (read-only tasks/reminders FR-008); refresh + `lastUpdatedAt`
+   for weather, stocks, automations (FR-005).
+7. **UI tests** — `.spec.ts` beside branched presentational/smart components (research.md R7).
+8. **Polish** — Error handler stub, quickstart SC checks, lint/test/build gates.
 
 ## Complexity Tracking
 

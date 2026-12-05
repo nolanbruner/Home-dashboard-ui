@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+@import 'primeicons/primeicons.css';
+@import 'tailwindcss-primeui';
+
+@layer theme, base, primeng, components, utilities;
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-family), system-ui, sans-serif;
+  }
+}

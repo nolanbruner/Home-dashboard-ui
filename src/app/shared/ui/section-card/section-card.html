@@ -1,0 +1,13 @@
+<p-card>
+  <ng-template #header>
+    <div class="flex items-center justify-between gap-2 px-4 pt-4">
+      <h2 class="m-0 text-lg font-semibold">{{ title() }}</h2>
+      @if (viewAllLink()) {
+        <a [routerLink]="viewAllLink()" class="text-primary text-sm font-medium">{{
+          viewAllLabel()
+        }}</a>
+      }
+    </div>
+  </ng-template>
+  <ng-content />
+</p-card>

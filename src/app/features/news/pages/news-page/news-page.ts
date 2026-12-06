@@ -48,6 +48,6 @@ export class NewsPage implements OnInit {
   }
 
   protected refresh(): void {
-    void this.store.load();
+    void this.store.load({ forceRefresh: true });
   }
 }

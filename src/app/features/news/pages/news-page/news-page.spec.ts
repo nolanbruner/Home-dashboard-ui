@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { NewsMockApi } from '@domains/news/news-mock-api';
+import { NewsHttpApi } from '@domains/news/news-http-api';
 import { createMockNewsItems } from '@domains/news/news.factory';
 import { NewsPage } from './news-page';
 
@@ -11,7 +11,7 @@ describe('NewsPage', () => {
       providers: [
         provideRouter([]),
         {
-          provide: NewsMockApi,
+          provide: NewsHttpApi,
           useValue: { loadItems: vi.fn().mockResolvedValue(createMockNewsItems()) },
         },
       ],

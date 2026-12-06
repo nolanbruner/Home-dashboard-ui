@@ -24,6 +24,8 @@ export const appSettingsSchema = z.object({
     emptyStocksWatchlist: false,
   }),
   featureFlags: featureFlagsSchema,
+  /** When set and non-empty, sent as `favorites` query params on morning brief requests. */
+  morningBriefFavorites: z.array(z.string()).optional(),
   /** When true in dev, merge `public/appSettings.local.json` (avoids 404 if left false). */
   loadLocalAppSettings: z.boolean().default(false),
   /** PrimeUI Community/Commercial key — PrimeNG 22+ (see primeui.dev/licenses/community). */

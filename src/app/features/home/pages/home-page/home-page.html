@@ -1,10 +1,57 @@
-<h1 class="mb-4 text-2xl font-bold">Good morning</h1>
-<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-  <test-section-card
-    title="Calendar"
-    viewAllLink="/calendar"
-    viewAllLabel="Full calendar"
-  >
+<header class="mb-6">
+  <h1 class="text-surface-900 m-0 text-2xl font-semibold tracking-tight">Good morning</h1>
+  <p class="text-muted-color m-0 mt-1 text-sm">Today's overview</p>
+</header>
+
+<div class="home-dashboard-grid">
+  @if (appSettings.settings().featureFlags.showNews) {
+    <test-section-card
+      title="Morning brief"
+      [spanFull]="true"
+      viewAllLink="/news"
+      viewAllLabel="All news"
+    >
+      <div class="mb-3 flex items-center justify-between gap-3">
+        @if (!morningBriefStore.loading()) {
+          <p class="text-muted-color m-0 min-w-0 flex-1 truncate text-xs">
+            @if (morningBriefStore.generatedAt(); as generated) {
+              <span class="tabular-nums">Updated {{ formatTime(generated) }}</span>
+            }
+            @if (morningBriefStore.favoritesUsed().length > 0) {
+              <span> · {{ morningBriefStore.favoritesUsed().join(', ') }}</span>
+            }
+          </p>
+        } @else {
+          <span class="flex-1"></span>
+        }
+        <p-button
+          label="Refresh"
+          size="small"
+          [text]="true"
+          (onClick)="refreshMorningBrief()"
+          [loading]="morningBriefStore.loading()"
+        />
+      </div>
+      <div class="morning-brief-scroll">
+        <test-async-region
+          [loading]="morningBriefStore.loading()"
+          [error]="morningBriefStore.error()"
+          [isEmpty]="
+            !morningBriefStore.loading() &&
+            !morningBriefStore.error() &&
+            morningBriefStore.items().length === 0
+          "
+          emptyMessage="No stories matched your topics."
+          (retry)="refreshMorningBrief()"
+        >
+          <test-morning-brief-warnings [warnings]="morningBriefStore.warnings()" />
+          <test-morning-brief-summary [items]="morningBriefStore.items()" />
+        </test-async-region>
+      </div>
+    </test-section-card>
+  }
+
+  <test-section-card title="Calendar" viewAllLink="/calendar" viewAllLabel="Calendar">
     <test-async-region
       [loading]="calendarStore.loading()"
       [error]="calendarStore.error()"
@@ -49,7 +96,7 @@
       </test-async-region>
     </test-section-card>
   } @placeholder {
-    <div class="text-muted-color border-surface-200 rounded-border border p-4 text-sm">
+    <div class="dashboard-section-card--skeleton text-muted-color text-sm">
       Weather loads when visible…
     </div>
   }
@@ -71,7 +118,7 @@
       </test-async-region>
     </test-section-card>
   } @placeholder {
-    <div class="text-muted-color border-surface-200 rounded-border border p-4 text-sm">
+    <div class="dashboard-section-card--skeleton text-muted-color text-sm">
       Automations load when visible…
     </div>
   }

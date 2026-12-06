@@ -1,13 +1,19 @@
-<p-card>
-  <ng-template #header>
-    <div class="flex items-center justify-between gap-2 px-4 pt-4">
-      <h2 class="m-0 text-lg font-semibold">{{ title() }}</h2>
-      @if (viewAllLink()) {
-        <a [routerLink]="viewAllLink()" class="text-primary text-sm font-medium">{{
-          viewAllLabel()
-        }}</a>
-      }
-    </div>
-  </ng-template>
-  <ng-content />
-</p-card>
+<article
+  class="dashboard-section-card bg-yellow-500 flex h-full min-h-48 flex-col overflow-hidden rounded-xl border border-surface-200 bg-surface-0 shadow-sm"
+>
+  <header
+    class="flex shrink-0 items-center justify-between gap-3 border-b border-surface-200 px-4 py-3"
+  >
+    <h2 class="text-surface-900 m-0 text-sm font-semibold tracking-tight">{{ title() }}</h2>
+    @if (viewAllLink()) {
+      <a
+        [routerLink]="viewAllLink()"
+        class="text-primary text-sm font-medium no-underline hover:underline"
+        >{{ viewAllLabel() }}</a
+      >
+    }
+  </header>
+  <div class="min-h-0 flex-1 px-4 py-4" [class]="bodyClass()">
+    <ng-content />
+  </div>
+</article>

@@ -12,11 +12,33 @@ import { createMockWeatherSnapshot } from '@domains/weather/weather.factory';
 import { AutomationMockApi } from '@domains/automation/automation-mock-api';
 import { createMockAutomationRuns } from '@domains/automation/automation.factory';
 import type { CalendarEvent } from '@domains/calendar/calendar';
+import {
+  MORNING_BRIEF_LOAD_FAILED,
+  MorningBriefHttpApi,
+} from '@domains/morning-brief/morning-brief-http-api';
+import type { MorningBriefResponse } from '@domains/morning-brief/morning-brief.schema';
 import { HomePage } from './home-page';
+
+const mockMorningBrief: MorningBriefResponse = {
+  generatedAt: '2026-12-05T12:00:00.000Z',
+  favoritesUsed: ['AI'],
+  warnings: [],
+  news: [
+    {
+      summary: 'Clustered AI story summary.',
+      link: 'https://example.com/ai',
+      topic: 'AI',
+      sources: ['Reuters', 'BBC'],
+      articleCount: 3,
+      publishedAt: '2026-12-05T11:30:00.000Z',
+    },
+  ],
+};
 
 describe('HomePage', () => {
   let fixture: ComponentFixture<HomePage>;
   let calendarApi: { loadEvents: ReturnType<typeof vi.fn> };
+  let morningBriefApi: { loadMorningBrief: ReturnType<typeof vi.fn> };
 
   const defaultProviders = () => [
     provideRouter([]),
@@ -41,6 +63,15 @@ describe('HomePage', () => {
       provide: AutomationMockApi,
       useValue: { loadRuns: vi.fn().mockResolvedValue(createMockAutomationRuns()) },
     },
+    {
+      provide: MorningBriefHttpApi,
+      useFactory: () => {
+        morningBriefApi = {
+          loadMorningBrief: vi.fn().mockResolvedValue(mockMorningBrief),
+        };
+        return morningBriefApi;
+      },
+    },
   ];
 
   beforeEach(async () => {
@@ -57,6 +88,7 @@ describe('HomePage', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Good morning');
     expect(fixture.nativeElement.textContent).toContain('Team standup');
+    expect(fixture.nativeElement.textContent).toContain('Clustered AI story summary');
   });
 
   it('shows loading feedback while a region is loading', async () => {
@@ -99,6 +131,15 @@ describe('HomePage', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     expect(calendarApi.loadEvents).toHaveBeenCalledTimes(2);
+    expect(fixture.nativeElement.textContent).toContain('Team standup');
+  });
+
+  it('shows morning-brief error and retry without blanking calendar', async () => {
+    morningBriefApi.loadMorningBrief.mockRejectedValue(new Error('fail'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain(MORNING_BRIEF_LOAD_FAILED);
     expect(fixture.nativeElement.textContent).toContain('Team standup');
   });
 

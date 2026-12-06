@@ -4,6 +4,7 @@ export const MOCK_SECTION_KEYS = [
   'reminders',
   'weather',
   'news',
+  'morningBrief',
   'stocks',
   'automations',
 ] as const;

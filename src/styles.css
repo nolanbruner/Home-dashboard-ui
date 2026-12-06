@@ -13,5 +13,49 @@
   body {
     margin: 0;
     font-family: var(--font-family), system-ui, sans-serif;
+    background-color: var(--p-surface-50);
+    color: var(--p-surface-800);
+  }
+}
+
+@layer components {
+  .home-dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  @media (min-width: 768px) {
+    .home-dashboard-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .morning-brief-scroll {
+    max-height: 11rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin-right: -0.25rem;
+    padding-right: 0.25rem;
+    scrollbar-gutter: stable;
+  }
+
+  .morning-brief-scroll::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .morning-brief-scroll::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background-color: var(--p-surface-300);
+  }
+
+  .dashboard-section-card--skeleton {
+    min-height: 12rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--p-surface-200);
+    background-color: var(--p-surface-0);
+    padding: 1rem;
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
   }
 }
